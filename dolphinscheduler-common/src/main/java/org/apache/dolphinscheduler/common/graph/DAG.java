@@ -56,7 +56,7 @@ public class DAG<Node, NodeInfo, EdgeInfo> {
     private final Map<Node, Map<Node, EdgeInfo>> edgesMap;
 
     /**
-     * reversed edge set，key is node of destination, value is Map with key for origin node and value for edge
+     * reversed edge set, key is node of destination, value is Map with key for origin node and value for edge
      */
     private final Map<Node, Map<Node, EdgeInfo>> reverseEdgesMap;
 
@@ -343,7 +343,7 @@ public class DAG<Node, NodeInfo, EdgeInfo> {
     }
 
     /**
-     * if tho node does not exist,add this node
+     * if the node does not exist, add this node
      *
      * @param node node
      * @param nodeInfo node information
@@ -451,7 +451,7 @@ public class DAG<Node, NodeInfo, EdgeInfo> {
         // save the node whose degree is not 0
         Map<Node, Integer> notZeroIndegreeNodeMap = new HashMap<>();
 
-        // Scan all the vertices and push vertexs with an entry degree of 0 to queue
+        // Scan all the vertices and push vertices with an entry degree of 0 to queue
         for (Map.Entry<Node, NodeInfo> vertices : nodesMap.entrySet()) {
             Node node = vertices.getKey();
             int inDegree = getIndegree(node);
