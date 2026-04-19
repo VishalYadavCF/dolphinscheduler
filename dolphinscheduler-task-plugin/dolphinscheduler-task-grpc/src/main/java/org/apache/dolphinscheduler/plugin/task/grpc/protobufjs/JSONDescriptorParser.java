@@ -64,7 +64,7 @@ public class JSONDescriptorParser {
                 break;
             }
         }
-        return String.join(GrpcConstants.NAMESPACE_SEPERATOR, packageNameNS);
+        return String.join(GrpcConstants.NAMESPACE_SEPARATOR, packageNameNS);
     }
 
     private Descriptors.FileDescriptor parseRoot(Root root) throws Descriptors.DescriptorValidationException {
