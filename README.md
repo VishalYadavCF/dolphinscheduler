@@ -1,77 +1,115 @@
-# Apache Dolphinscheduler
+# Apache DolphinScheduler
 
 [![License](https://img.shields.io/badge/license-Apache%202-4EB1BA.svg)](https://www.apache.org/licenses/LICENSE-2.0.html)
 ![codecov](https://codecov.io/gh/apache/dolphinscheduler/branch/dev/graph/badge.svg)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=apache-dolphinscheduler&metric=alert_status)](https://sonarcloud.io/dashboard?id=apache-dolphinscheduler)
-[![Twitter Follow](https://img.shields.io/twitter/follow/dolphinschedule.svg?style=social&label=Follow)](https://twitter.com/dolphinschedule) <!-- markdown-link-check-disable-line -->
 [![CN doc](https://img.shields.io/badge/文档-中文版-blue.svg)](README_zh_CN.md)
 
-## About
+## What is DolphinScheduler?
 
-Apache DolphinScheduler is a modern data orchestration platform that empowers agile, low-code development of high-performance workflows.
-It is dedicated to handling complex task dependencies in data pipelines and provides a wide range of built-in job types **out of the box**.
+DolphinScheduler is a **visual workflow automation platform** — think of it as a drag-and-drop tool for scheduling and running data pipelines. You define the steps, the dependencies between them, and when they should run. DolphinScheduler handles the rest: execution, retries, monitoring, and alerts.
 
-Key features for DolphinScheduler are as follows:
+It's designed for teams that need to coordinate complex, multi-step data jobs across different tools and systems — without writing a custom orchestration layer from scratch.
 
-- Easy to deploy, providing four deployment modes including Standalone, Cluster, Docker, and Kubernetes.
-- Easy to use, workflows can be created and managed via Web UI, [Python SDK](https://dolphinscheduler.apache.org/python/main/index.html) or Open API
-- Highly reliable and high availability, with a decentralized, multi-master and multi-worker architecture and native support for horizontal scaling.
-- High performance, its performance is several times faster than other orchestration platforms, and it is capable of handling tens of millions of tasks per day
-- Cloud Native, DolphinScheduler supports orchestrating workflows across multiple clouds and data centers, and allows custom task types
-- Workflow Versioning, provides version control for both workflows and individual workflow instances, including tasks.
-- Flexible state control of workflows and tasks, supports pausing, stopping, and recovering them at any time.
-- Multi-tenancy support
-- Additional features, backfill support(Web UI native), permission control including project and data source etc.
+---
 
-## QuickStart
+## Key Features
 
-- For quick experience
-  - Want to [start with standalone](https://dolphinscheduler.apache.org/en-us/docs/3.3.0-alpha/guide/installation/standalone)
-  - Want to [start with Docker](https://dolphinscheduler.apache.org/en-us/docs/3.3.0-alpha/guide/start/docker)
-- For Kubernetes
-  - [Start with Kubernetes](https://dolphinscheduler.apache.org/en-us/docs/3.3.0-alpha/guide/installation/kubernetes)
-- For Terraform
-  - [Start with Terraform](deploy/terraform/README.md) 
+### 🖱️ Visual Workflow Builder
+Create workflows by dragging and dropping tasks onto a canvas. Connect them to express dependencies. No code required for most use cases.
 
-## User Interface Screenshots
-
-* **Homepage:** Project and workflow overview, including the latest workflow instance and task instance status statistics.
-![home](images/home.png)
-
-* **Workflow Definition:** Create and manage workflows by drag and drop, easy to build and maintain complex workflows, support [a wide range of tasks](https://dolphinscheduler.apache.org/en-us/docs/3.3.0-alpha/introduction-to-functions_menu/task_menu) out of box.
 ![workflow-definition](images/workflow-definition.png)
 
-* **Workflow Tree View:** Abstract tree structure could provide a clearer understanding of task relationships
-![workflow-tree](images/workflow-tree.png)
+### 🔌 30+ Built-in Task Types
+Run jobs across a wide range of systems out of the box:
+- **Data processing:** Spark, Flink, Hive, DataX, SeaTunnel, Sqoop
+- **Cloud services:** AWS EMR, SageMaker, Azure Data Factory, Aliyun Serverless Spark
+- **Scripting:** Shell, Python, Java, SQL
+- **ML & notebooks:** MLflow, Jupyter, Kubeflow, OpenMLDB
+- **Other:** HTTP calls, gRPC, Kubernetes jobs, remote shell
 
-* **Data source:** Supports multiple external data sources, provides unified data access capabilities for MySQL, PostgreSQL, Hive, Trino, etc.
-![data-source](images/data-source.png)
+### 🗄️ Wide Database Support
+Connect to 25+ data sources including MySQL, PostgreSQL, Hive, Spark, Trino, Snowflake, ClickHouse, Doris, StarRocks, Oracle, SQL Server, and more.
 
-* **Monitor:** View the status of the master, worker and database in real time, including server resource usage and load, do a quick health check without logging in to the server.
+### 📅 Flexible Scheduling
+Set cron-based schedules, run on-demand, or trigger workflows via API. Backfill historical date ranges directly from the UI.
+
+### 📊 Centralized Monitoring
+Track every workflow and task in real time. View server health, resource usage, and job status from a single dashboard — no server access needed.
+
 ![monitor](images/monitor.png)
 
-## Suggestions & Bug Reports
+### 🔁 Workflow Versioning
+Every change to a workflow is versioned. Roll back to a previous version or audit exactly what ran and when.
 
-Follow [this guide](https://github.com/apache/dolphinscheduler/issues/new/choose) to report your suggestions or bugs.
+### ⏸️ Full Lifecycle Control
+Pause, stop, or resume any running workflow or individual task at any time.
+
+### 👥 Multi-Tenant & Permission Control
+Assign workflows and data sources to projects with role-based access control. Supports multiple teams sharing one platform.
+
+---
+
+## Getting Started
+
+### Quickest way: Docker (recommended for first-time users)
+
+```bash
+docker run --name dolphinscheduler-standalone \
+  -p 12345:12345 \
+  -d apache/dolphinscheduler-standalone-server:latest
+```
+
+Then open **http://localhost:12345/dolphinscheduler** in your browser.
+Default login: `admin` / `dolphinscheduler123`
+
+➡️ [Full Docker guide](https://dolphinscheduler.apache.org/en-us/docs/3.3.0-alpha/guide/start/docker)
+
+### Other deployment options
+
+| Option | Best for |
+|--------|----------|
+| [Standalone](https://dolphinscheduler.apache.org/en-us/docs/3.3.0-alpha/guide/installation/standalone) | Local testing & evaluation |
+| [Docker](https://dolphinscheduler.apache.org/en-us/docs/3.3.0-alpha/guide/start/docker) | Quick trials, small teams |
+| [Kubernetes](https://dolphinscheduler.apache.org/en-us/docs/3.3.0-alpha/guide/installation/kubernetes) | Production, auto-scaling |
+| [Terraform](deploy/terraform/README.md) | Cloud-provisioned production |
+
+---
+
+## Screenshots
+
+**Homepage** — Live summary of workflow and task status across your projects.
+
+![home](images/home.png)
+
+**Tree View** — Visualize task dependencies in a clear, hierarchical layout.
+
+![workflow-tree](images/workflow-tree.png)
+
+**Data Sources** — Manage connections to all your databases and external services in one place.
+
+![data-source](images/data-source.png)
+
+---
+
+## Need Help?
+
+- 🐛 [Report a bug or suggest a feature](https://github.com/apache/dolphinscheduler/issues/new/choose)
+- 💬 [GitHub Discussions & Issues](https://github.com/apache/dolphinscheduler/issues)
+- 📧 Mailing list: [users@dolphinscheduler.apache.org](mailto:users-subscribe@dolphinscheduler.apache.org)
+- 🐦 [Twitter @dolphinschedule](https://twitter.com/dolphinschedule)
+
+---
 
 ## Contributing
 
-The community welcomes contributions from everyone. Please refer to this page to find out more details: [How to contribute](docs/docs/en/contribute/join/contribute.md).
-Check out good first issues [here](https://github.com/apache/dolphinscheduler/contribute) if you are new to DolphinScheduler.
+We welcome contributions of all kinds. See [How to contribute](docs/docs/en/contribute/join/contribute.md) to get started, or browse [good first issues](https://github.com/apache/dolphinscheduler/contribute).
 
-## Community
-
-Welcome to join the Apache DolphinScheduler community by:
-
-- Use [GitHub Issues](https://github.com/apache/dolphinscheduler/issues) for questions, discussions, and bug reports
-- Follow the [DolphinScheduler Twitter](https://twitter.com/dolphinschedule) and get the latest news <!-- markdown-link-check-disable-line -->
-- Subscribe DolphinScheduler mail list, [users@dolphinscheduler.apache.org](mailto:users-subscribe@dolphinscheduler.apache.org) for users and [dev@dolphinscheduler.apache.org](mailto:dev-subscribe@dolphinscheduler.apache.org) for developers
-
-# Landscapes
+---
 
 <p align="center">
-<br/><br/>
+<br/>
 <img src="./images/cncf-landscape-white-bg.jpg" width="175" alt="cncf-landscape"/>&nbsp;&nbsp;<img src="./images/cncf-white-bg.jpg" width="200" alt="cncf-logo"/>
 <br/><br/>
-DolphinScheduler enriches the <a href="https://landscape.cncf.io/?item=orchestration-management--scheduling-orchestration--dolphinscheduler">CNCF CLOUD NATIVE Landscape.</a >
-</p >
+DolphinScheduler is part of the <a href="https://landscape.cncf.io/?item=orchestration-management--scheduling-orchestration--dolphinscheduler">CNCF Cloud Native Landscape</a>.
+</p>
